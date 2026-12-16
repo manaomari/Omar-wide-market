@@ -2,175 +2,117 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OMAR WIDE MARKET - Real Marketplace</title>
+<title>OMAR WIDE MARKET - Shop Like Jumia</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f0f2f5;color:#111}
-header{background:#0a1930;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header a{color:#fff;text-decoration:none;margin:0 8px;font-size:13px;font-weight:bold}
-.logo{font-size:20px;font-weight:900} .logo span{color:#ffc107}
-.hero{background:linear-gradient(120deg,#0a1930,#0e7c7b);color:#fff;padding:28px 5%;text-align:center}
-.hero h1{margin:5px 0;font-size:32px} .hero p{opacity:.9}
-.ad-banner{background:#ffc107;color:#000;padding:14px;border-radius:12px;margin:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.btn{border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer;background:#ffc107;color:#000;text-decoration:none;display:inline-block}
-.btn-green{background:#25D366;color:#fff} .btn-dark{background:#0a1930;color:#fff} .btn-red{background:#e53935;color:#fff} .btn-blue{background:#1976d2;color:#fff}
-section{padding:18px 5%} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.card{background:#fff;padding:15px;border-radius:14px;box-shadow:0 2px 10px #0001;position:relative}
-.badge{position:absolute;top:10px;right:10px;background:#e53935;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px}
-.badge-feat{background:#ffc107;color:#000}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:9px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap} .tab{padding:9px 15px;background:#ddd;border-radius:20px;cursor:pointer;font-size:13px} .tab.active{background:#0a1930;color:#fff}
-.office{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px #0001}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0}
-.stat{background:#0a1930;color:#fff;padding:14px;border-radius:12px;text-align:center}
-.stat b{font-size:22px;display:block} .stat span{font-size:12px;opacity:.8}
-.stat.gold{background:#ffc107;color:#000}
-table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:9px;border-bottom:1px solid #eee;text-align:left} th{background:#f7f7f7}
-footer{background:#0a1930;color:#fff;padding:22px;text-align:center;font-size:13px}
-.office-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0} .office-tabs button{padding:9px 14px;border:0;border-radius:20px;cursor:pointer;background:#eee;font-weight:bold} .office-tabs button.active{background:#ffc107}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
+.topbar{background:#f68b1e;color:#fff;padding:8px 5%;font-size:12px;display:flex;justify-content:space-between}
+header{background:#fff;padding:12px 5%;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 1px 5px #0001}
+.logo{font-size:22px;font-weight:900;color:#f68b1e;white-space:nowrap} .logo span{color:#0a1930}
+.search{flex:1;display:flex} .search input{flex:1;padding:11px;border:2px solid #f68b1e;border-radius:8px 0 0 8px} .search button{background:#f68b1e;color:#fff;border:0;padding:0 18px;border-radius:0 8px 8px 0;font-weight:bold;cursor:pointer}
+.nav{display:flex;gap:14px;font-size:13px;font-weight:bold;white-space:nowrap} .nav a{color:#0a1930;text-decoration:none}
+.hero{display:flex;gap:14px;padding:14px 5%} .hero-main{flex:2;background:linear-gradient(120deg,#0a1930,#f68b1e);color:#fff;border-radius:12px;padding:24px} .hero-side{flex:1;background:#fff;border-radius:12px;padding:16px;text-align:center}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:5px 5%} .cat{background:#fff;padding:12px 16px;border-radius:12px;text-align:center;min-width:90px;box-shadow:0 1px 4px #0001;cursor:pointer;font-size:12px} .cat.active{border:2px solid #f68b1e} .cat b{font-size:22px;display:block}
+.btn{border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer;background:#f68b1e;color:#fff;text-decoration:none;display:inline-block} .btn-green{background:#25D366} .btn-dark{background:#0a1930;color:#fff}
+section{padding:10px 5%} .section-title{background:#fff;padding:12px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px #0001;position:relative;padding-bottom:12px}
+.card img{width:100%;height:150px;object-fit:cover} .card-body{padding:10px} .price{color:#f68b1e;font-weight:900;font-size:17px} .old{color:#999;text-decoration:line-through;font-size:12px} .disc{background:#fef3e2;color:#f68b1e;font-size:11px;padding:2px 6px;border-radius:4px}
+.stars{color:#f68b1e;font-size:12px} .badge{position:absolute;top:8px;left:8px;background:#e53935;color:#fff;font-size:11px;padding:3px 7px;border-radius:5px} .badge-ad{background:#ffc107;color:#000}
+.ad{background:#fff3cd;border:1px dashed #f68b1e;padding:14px;border-radius:12px;margin:10px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.office{background:#fff;border-radius:14px;padding:16px} .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px} .stat{background:#0a1930;color:#fff;padding:12px;border-radius:10px;text-align:center} .stat.gold{background:#f68b1e} .stat b{font-size:20px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+footer{background:#0a1930;color:#fff;padding:20px;text-align:center;font-size:13px}
+.tabs button{padding:8px 14px;border:0;border-radius:20px;background:#eee;font-weight:bold;cursor:pointer} .tabs button.active{background:#f68b1e;color:#fff}
 </style>
 </head>
 <body>
-<header><div class="logo">OMAR WIDE <span>MARKET</span></div><div><a href="#market">MARKET</a><a href="#sell">SELL</a><a href="#office">MY OFFICE</a></div></header>
+<div class="topbar"><span>🔥 FLASH SALE | Free Delivery in Eldoret on orders over KSh 5,000</span><span>Owner: 0702420686</span></div>
+<header><div class="logo">OMAR WIDE <span>MARKET</span></div><div class="search"><input id="search" placeholder="Search for phones, shoes, food..."><button onclick="render()">SEARCH</button></div><div class="nav"><a href="#market">Market</a><a href="#sell">Sell</a><a href="#office">My Office</a></div></header>
 
 <div class="hero">
-<h1>OMAR WIDE MARKET</h1>
-<p>Kenya's New Marketplace • Eldoret • Buy Direct From Sellers • Pay With M-Pesa</p>
-<input id="search" placeholder="Search phones, shoes, food..." style="max-width:420px"><br><br>
-<button class="btn" onclick="render()">Search Now</button>
-<a class="btn btn-green" href="https://wa.me/254702420686?text=Hi%20Omar%20Wide%20Market">WhatsApp Owner 0702420686</a>
+<div class="hero-main"><p style="background:#fff;color:#f68b1e;display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold">OFFICIAL STORE • ELDORET</p><h1 style="margin:8px 0">Shop Smarter.<br>Buy Direct From Sellers.</h1><p>Same quality as Jumia, but direct from local sellers. Pay with M-Pesa. Order on WhatsApp.</p><a class="btn" href="#market">Shop Now →</a> <a class="btn btn-green" href="https://wa.me/254702420686">WhatsApp 0702420686</a></div>
+<div class="hero-side"><b>SELL ON OMAR WIDE</b><p style="font-size:13px">Join 100+ sellers. Earn daily. Pay only 5% commission.</p><a class="btn btn-dark" href="#sell">Start Selling</a><hr><b>NEED HELP?</b><p style="font-size:13px">Call / WhatsApp Owner<br><b>0702420686</b></p></div>
 </div>
 
-<div class="ad-banner">
-<div><b>🔥 ADVERTISING - FEATURED TODAY</b><br><span id="adText">Promote your product here - Only KSh 200/week - WhatsApp Owner to advertise</span></div>
-<a class="btn btn-dark" href="https://wa.me/254702420686?text=I%20want%20to%20advertise%20my%20product%20on%20Omar%20Wide%20Market">Advertise Here</a>
+<div class="cats">
+<div class="cat active" onclick="setCat('All',this)"><b>🛒</b>All</div>
+<div class="cat" onclick="setCat('Electronics',this)"><b>📱</b>Phones</div>
+<div class="cat" onclick="setCat('Fashion',this)"><b>👟</b>Fashion</div>
+<div class="cat" onclick="setCat('Food',this)"><b>🍔</b>Food</div>
+<div class="cat" onclick="setCat('Home',this)"><b>🏠</b>Home</div>
+<div class="cat" onclick="setCat('Other',this)"><b>✨</b>Other</div>
 </div>
 
-<section id="market">
-<div class="tabs"><div class="tab active" onclick="setCat('All',this)">All</div><div class="tab" onclick="setCat('Electronics',this)">Electronics</div><div class="tab" onclick="setCat('Fashion',this)">Fashion</div><div class="tab" onclick="setCat('Food',this)">Food</div><div class="tab" onclick="setCat('Other',this)">Other</div></div>
-<h2>🛒 Live Market - Real Products From Real Sellers</h2>
-<div class="grid" id="list"></div>
-</section>
+<div class="ad"><div><b>📢 ADVERTISEMENT</b><br><span id="adText">Promote here - KSh 200/week</span></div><a class="btn btn-dark" href="https://wa.me/254702420686?text=I%20want%20to%20advertise">Advertise Your Product</a></div>
 
-<section id="sell"><div class="card">
-<h2>🏪 SELLER PANEL - Start Selling Today</h2>
-<p>1. Register below → 2. Add product → 3. Owner approves → 4. Buyers order on YOUR WhatsApp → 5. You pay 5% commission to 0702420686 weekly</p>
-<input id="sName" placeholder="Your Name / Shop Name e.g. Kevin Electronics">
-<input id="sPhone" placeholder="Your WhatsApp e.g. 0702420686">
-<input id="sLoc" placeholder="Your Town e.g. Eldoret">
+<section id="market"><div class="section-title"><b>🔥 Flash Deals - Today Only</b><span>See All →</span></div><div class="grid" id="list"></div></section>
+
+<section id="sell"><div style="background:#fff;padding:18px;border-radius:14px">
+<h2>🏪 Become a Seller - Like Jumia Seller Centre</h2>
+<p>Register in 30 seconds. Add products. Get orders on WhatsApp. Withdraw via M-Pesa.</p>
+<input id="sName" placeholder="Your Name / Shop Name"><input id="sPhone" placeholder="Your WhatsApp e.g. 0702420686"><input id="sLoc" placeholder="Town e.g. Eldoret">
 <button class="btn btn-green" onclick="registerSeller()">Register As Seller</button>
-<hr>
-<h3>Add Your Product</h3>
-<input id="pName" placeholder="Product Name e.g. Samsung A14"><input id="pPrice" placeholder="Price KSh e.g. 15500">
-<input id="pPhone" placeholder="Your WhatsApp" value="0702420686">
-<select id="pCat"><option>Electronics</option><option>Fashion</option><option>Food</option><option>Other</option></select>
-<input id="pImg" placeholder="Paste Image Link (optional) or leave empty">
-<button class="btn-dark btn" onclick="addProduct()">Submit Product For Approval</button>
+<hr><h3>Add Product With Photo</h3>
+<input id="pName" placeholder="Product Name"><input id="pPrice" placeholder="Price KSh"><input id="pOld" placeholder="Old Price (for discount) e.g. 20000 - optional"><input id="pPhone" placeholder="Your WhatsApp" value="0702420686"><select id="pCat"><option>Electronics</option><option>Fashion</option><option>Food</option><option>Home</option><option>Other</option></select><input id="pImg" placeholder="Paste Photo Link (e.g. from Google) or leave empty">
+<button class="btn-dark btn" onclick="addProduct()">Submit For Approval</button>
 </div></section>
 
 <section id="office"><div class="office">
-<h2>🏢 OMAR'S OFFICE - Owner Control Centre</h2>
-<p>Owner: <b>Omar | 0702420686 | Founder & CEO</b> • This is your office. Only you manage from here.</p>
-<div class="stat-grid">
-<div class="stat"><b id="stSellers">0</b><span>Total Sellers</span></div>
-<div class="stat"><b id="stLive">0</b><span>Live Products</span></div>
-<div class="stat"><b id="stPending">0</b><span>Pending Approval</span></div>
-<div class="stat"><b id="stOrders">0</b><span>Total Orders / Clicks</span></div>
-<div class="stat gold"><b id="stComm">KSh 0</b><span>Your 5% Commission</span></div>
-<div class="stat gold"><b id="stSales">KSh 0</b><span>Total Sales Value</span></div>
-</div>
-
-<div class="office-tabs">
-<button id="btnTabSellers" class="active" onclick="showOffice('sellers')">👥 Sellers</button>
-<button id="btnTabProducts" onclick="showOffice('products')">📦 Products</button>
-<button id="btnTabOrders" onclick="showOffice('orders')">🧾 Orders</button>
-<button id="btnTabAds" onclick="showOffice('ads')">📢 Advertising</button>
-</div>
-
-<div id="officeSellers"></div>
-<div id="officeProducts" style="display:none"></div>
-<div id="officeOrders" style="display:none"></div>
-<div id="officeAds" style="display:none">
-<p><b>Advertising Price:</b> Featured Product = KSh 200/week. Top Banner = KSh 500/week. Sellers pay to Owner M-Pesa <b>0702420686</b>.</p>
-<input id="adInput" placeholder="Write advertising text e.g. HOT DEAL: Samsung A14 only KSh 14,500 - Call 0702420686">
-<button class="btn" onclick="setAd()">Set Advertising Banner</button>
-<p style="font-size:12px">This banner shows to all buyers at the top of the site.</p>
-</div>
-
+<h2>🏢 OMAR'S OFFICE - Your Control Centre</h2><p>Owner: <b>Omar • 0702420686 • CEO</b></p>
+<div class="stats"><div class="stat"><b id="stSellers">0</b><span>Sellers</span></div><div class="stat"><b id="stLive">0</b><span>Live Products</span></div><div class="stat"><b id="stPending">0</b><span>Pending</span></div><div class="stat"><b id="stOrders">0</b><span>Orders</span></div><div class="stat gold"><b id="stComm">KSh 0</b><span>Your Commission</span></div><div class="stat gold"><b id="stSales">KSh 0</b><span>Total Sales</span></div></div>
+<div class="tabs" style="margin:12px 0"><button id="btnTabSellers" class="active" onclick="showOffice('sellers')">Sellers</button><button id="btnTabProducts" onclick="showOffice('products')">Products</button><button id="btnTabOrders" onclick="showOffice('orders')">Orders</button><button id="btnTabAds" onclick="showOffice('ads')">Advertising</button></div>
+<div id="officeSellers"></div><div id="officeProducts" style="display:none"></div><div id="officeOrders" style="display:none"></div>
+<div id="officeAds" style="display:none"><input id="adInput" placeholder="Write ad e.g. HOT DEAL Samsung A14 KSh 14,500"><button class="btn" onclick="setAd()">Set Banner Ad</button></div>
 </div></section>
 
-<footer><b>OMAR WIDE MARKET</b><br>Owner: Omar - 0702420686 | M-Pesa & WhatsApp: 0702420686<br>Eldoret, Kenya • © 2026 OMAR WIDE MARKET • Built to grow to Google Play & App Store</footer>
+<footer><b>OMAR WIDE MARKET</b><br>Owner WhatsApp / M-Pesa: 0702420686 • Eldoret, Kenya • © 2026<br>Built to grow to Google Play & App Store</footer>
 
 <script>
 const OWNER='254702420686';
-let DB = JSON.parse(localStorage.getItem('owm_real_v1')||'null') || {
- sellers:[{name:'Omar - Owner',phone:'0702420686',loc:'Eldoret',sales:0,products:2}],
+let DB = JSON.parse(localStorage.getItem('owm_jumia_v1')||'null') || {
+ sellers:[{name:'Omar - Owner',phone:'0702420686',loc:'Eldoret',sales:0}],
  products:[
-  {name:'Samsung A14',price:15500,phone:'254702420686',cat:'Electronics',status:'live',seller:'Omar - Owner',featured:true,views:12},
-  {name:'Sneakers - White',price:3500,phone:'254702420686',cat:'Fashion',status:'live',seller:'Omar - Owner',featured:false,views:8}
+  {name:'Samsung Galaxy A14',price:15500,old:18900,phone:'254702420686',cat:'Electronics',status:'live',seller:'Omar - Owner',featured:true,views:142,img:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400'},
+  {name:'Nike Air Sneakers White',price:3500,old:5000,phone:'254702420686',cat:'Fashion',status:'live',seller:'Omar - Owner',featured:false,views:89,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400'},
+  {name:'HP Laptop 15 - 8GB RAM',price:48500,old:55000,phone:'254702420686',cat:'Electronics',status:'live',seller:'Omar - Owner',featured:true,views:67,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400'},
+  {name:'Fresh Pizza - Large',price:1200,old:1500,phone:'254702420686',cat:'Food',status:'live',seller:'Omar - Owner',featured:false,views:210,img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400'}
  ],
- orders:[], ad:'Promote your product here - Only KSh 200/week - WhatsApp Owner to advertise'
+ orders:[], ad:'🔥 HOT DEAL: Samsung A14 now KSh 15,500 only - Order Now on WhatsApp 0702420686'
 };
-function save(){ localStorage.setItem('owm_real_v1',JSON.stringify(DB)); }
+function save(){ localStorage.setItem('owm_jumia_v1',JSON.stringify(DB)); }
 function fixPhone(p){ p=p.trim().replace(/\s/g,''); if(p.startsWith('0')) return '254'+p.slice(1); if(p.startsWith('+254')) return p.slice(1); return p; }
-let curCat='All', officeTab='sellers';
-function setCat(c,el){ curCat=c; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render(); }
-function showOffice(t){ officeTab=t; ['sellers','products','orders','ads'].forEach(x=>{ document.getElementById('office'+x[0].toUpperCase()+x.slice(1)).style.display = x==t?'block':'none'; document.getElementById('btnTab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active', x==t); }); renderOffice(); }
-
-function registerSeller(){
- let n=document.getElementById('sName').value.trim(), ph=document.getElementById('sPhone').value.trim(), loc=document.getElementById('sLoc').value.trim();
- if(!n||!ph) return alert('Fill Name and WhatsApp');
- DB.sellers.unshift({name:n,phone:ph,loc:loc||'Eldoret',sales:0,products:0});
- save(); render(); renderOffice();
- window.open(`https://wa.me/${OWNER}?text=${encodeURIComponent('Hi Omar, I registered as Seller on OMAR WIDE MARKET\nName: '+n+'\nWhatsApp: '+ph+'\nTown: '+loc)}`,'_blank');
- alert('Registered! You are now in Owner Office - Sellers list. Owner got your WhatsApp.');
-}
-function addProduct(){
- let n=document.getElementById('pName').value.trim(), pr=document.getElementById('pPrice').value, ph=document.getElementById('pPhone').value.trim(), c=document.getElementById('pCat').value;
- if(!n||!pr||!ph) return alert('Fill name, price, WhatsApp');
- let sellerName = DB.sellers.find(s=>fixPhone(s.phone)==fixPhone(ph))?.name || 'Seller 0'+fixPhone(ph).slice(3);
- DB.products.unshift({name:n,price:Number(pr),phone:fixPhone(ph),cat:c,status:'pending',seller:sellerName,featured:false,views:0});
- save(); render(); renderOffice(); alert('Sent to Owner 0702420686 for approval. It is now in OFFICE > Products > Pending.');
-}
-function approve(i){ DB.products[i].status='live'; save(); render(); renderOffice(); alert('Approved - Now LIVE!'); }
-function reject(i){ DB.products.splice(i,1); save(); render(); renderOffice(); }
-function feature(i){ DB.products[i].featured=!DB.products[i].featured; save(); render(); renderOffice(); }
-function orderProduct(i){
- let p=DB.products[i]; p.views++;
- DB.orders.unshift({product:p.name,price:p.price,seller:p.seller,buyer:'Buyer via WhatsApp',date:new Date().toLocaleString()});
- let s=DB.sellers.find(x=>x.name==p.seller); if(s) s.sales+=Number(p.price);
- save(); render(); renderOffice();
- window.open(`https://wa.me/${p.phone}?text=${encodeURIComponent('Hi, I want to buy '+p.name+' - KSh '+p.price+' from OMAR WIDE MARKET')}`,'_blank');
-}
-function setAd(){ let t=document.getElementById('adInput').value; if(!t) return alert('Write ad text'); DB.ad=t; save(); render(); alert('Advertising banner updated!'); }
+let curCat='All';
+function setCat(c,el){ curCat=c; document.querySelectorAll('.cat').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render(); }
+function showOffice(t){ ['sellers','products','orders','ads'].forEach(x=>{ document.getElementById('office'+x[0].toUpperCase()+x.slice(1)).style.display=x==t?'block':'none'; document.getElementById('btnTab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active',x==t); }); renderOffice(); }
+function registerSeller(){ let n=document.getElementById('sName').value.trim(), ph=document.getElementById('sPhone').value.trim(), loc=document.getElementById('sLoc').value.trim(); if(!n||!ph) return alert('Fill Name and WhatsApp'); DB.sellers.unshift({name:n,phone:ph,loc:loc||'Eldoret',sales:0}); save(); render(); window.open(`https://wa.me/${OWNER}?text=${encodeURIComponent('Hi Omar, I registered as Seller\nName: '+n+'\nWhatsApp: '+ph+'\nTown: '+loc)}`,'_blank'); alert('Registered! You appear in Office > Sellers.'); }
+function addProduct(){ let n=document.getElementById('pName').value.trim(), pr=document.getElementById('pPrice').value, old=document.getElementById('pOld').value, ph=document.getElementById('pPhone').value.trim(), c=document.getElementById('pCat').value, img=document.getElementById('pImg').value.trim(); if(!n||!pr||!ph) return alert('Fill name, price, WhatsApp'); let sellerName=DB.sellers.find(s=>fixPhone(s.phone)==fixPhone(ph))?.name||'Seller 0'+fixPhone(ph).slice(3); DB.products.unshift({name:n,price:Number(pr),old:old?Number(old):Number(pr)*1.2,phone:fixPhone(ph),cat:c,status:'pending',seller:sellerName,featured:false,views:0,img:img||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'}); save(); render(); alert('Sent to Owner 0702420686 for approval.'); }
+function approve(i){ DB.products[i].status='live'; save(); render(); alert('Approved - Now LIVE!'); }
+function reject(i){ DB.products.splice(i,1); save(); render(); }
+function feature(i){ DB.products[i].featured=!DB.products[i].featured; save(); render(); }
+function orderProduct(i){ let p=DB.products[i]; p.views++; DB.orders.unshift({product:p.name,price:p.price,seller:p.seller,date:new Date().toLocaleString()}); let s=DB.sellers.find(x=>x.name==p.seller); if(s) s.sales+=Number(p.price); save(); render(); window.open(`https://wa.me/${p.phone}?text=${encodeURIComponent('Hi, I want to buy '+p.name+' - KSh '+p.price+' from OMAR WIDE MARKET')}`,'_blank'); }
+function setAd(){ let t=document.getElementById('adInput').value; if(!t) return alert('Write ad'); DB.ad=t; save(); render(); alert('Ad updated!'); }
 function render(){
- document.getElementById('adText').innerText = DB.ad;
+ document.getElementById('adText').innerText=DB.ad;
  let q=(document.getElementById('search').value||'').toLowerCase();
  let live=DB.products.filter(p=>p.status=='live' && (curCat=='All'||p.cat==curCat) && p.name.toLowerCase().includes(q));
- // Featured first
  live.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
- document.getElementById('list').innerHTML = live.map((p,i)=>{
-  let idx=DB.products.indexOf(p);
-  return `<div class="card">${p.featured?'<span class="badge badge-feat">⭐ ADVERTISED</span>':'<span class="badge">LIVE</span>'}<h3>${p.name}</h3><p><b>KSh ${p.price}</b> • ${p.cat}</p><p>👤 ${p.seller} ✅ Verified Seller</p><p style="font-size:12px">👁️ ${p.views} views • 📞 0${p.phone.slice(3)} • Owner earns KSh ${Math.round(p.price*0.05)}</p><button class="btn btn-green" onclick="orderProduct(${idx})">Order Direct From Seller</button></div>`
- }).join('') || '<p>No products yet.</p>';
+ document.getElementById('list').innerHTML=live.map((p,i)=>{ let idx=DB.products.indexOf(p); let disc=Math.round((1-p.price/p.old)*100); return `<div class="card">${p.featured?'<span class="badge badge-ad">⭐ ADVERTISED</span>':'<span class="badge">-${disc}%</span>'}<img src="${p.img}"><div class="card-body"><div style="font-size:13px">${p.name}</div><div class="price">KSh ${p.price.toLocaleString()} <span class="old">KSh ${p.old.toLocaleString()}</span> <span class="disc">-${disc}%</span></div><div class="stars">★★★★★ <span style="color:#999">( ${p.views} )</span></div><div style="font-size:11px;color:#666">Seller: ${p.seller} ✅ • Eldoret • In Stock</div><button class="btn" style="width:100%;margin-top:8px" onclick="orderProduct(${idx})">ORDER NOW</button></div></div>` }).join('')||'<p>No products.</p>';
  renderOffice();
 }
 function renderOffice(){
- document.getElementById('stSellers').innerText = DB.sellers.length;
- document.getElementById('stLive').innerText = DB.products.filter(p=>p.status=='live').length;
- document.getElementById('stPending').innerText = DB.products.filter(p=>p.status=='pending').length;
- document.getElementById('stOrders').innerText = DB.orders.length;
- let total = DB.products.filter(p=>p.status=='live').reduce((s,p)=>s+Number(p.price),0);
- let sales = DB.orders.reduce((s,o)=>s+Number(o.price),0);
- document.getElementById('stSales').innerText = 'KSh '+sales;
- document.getElementById('stComm').innerText = 'KSh '+Math.round(sales*0.05 + total*0.05);
-
- document.getElementById('officeSellers').innerHTML = `<h3>👥 All Sellers - Who is Selling</h3><table><tr><th>Seller</th><th>Phone</th><th>Town</th><th>Products</th><th>Sales</th></tr>${DB.sellers.map(s=>`<tr><td>${s.name}</td><td>${s.phone}</td><td>${s.loc}</td><td>${DB.products.filter(p=>p.seller==s.name).length}</td><td>KSh ${s.sales}</td></tr>`).join('')}</table>`;
-
- document.getElementById('officeProducts').innerHTML = `<h3>📦 All Products - Approve / Advertise</h3><table><tr><th>Product</th><th>Price</th><th>Seller</th><th>Status</th><th>Views</th><th>Action</th></tr>${DB.products.map((p,i)=>`<tr><td>${p.name} ${p.featured?'⭐':''}</td><td>KSh ${p.price}</td><td>${p.seller}</td><td>${p.status}</td><td>${p.views}</td><td>${p.status=='pending'?`<button onclick="approve(${i})">Approve ✅</button> `:''}<button onclick="feature(${i})">${p.featured?'Remove Ad':'Make Ad ⭐'}</button> <button onclick="reject(${i})">Delete</button></td></tr>`).join('')}</table>`;
-
- document.getElementById('officeOrders').innerHTML = `<h3>🧾 Orders - What Buyers Are Ordering</h3><table><tr><th>Product</th><th>Price</th><th>Seller</th><th>Date</th></tr>${DB.orders.map(o=>`<tr><td>${o.product}</td><td>KSh ${o.price}</td><td>${o.seller}</td><td>${o.date}</td></tr>`).join('') || '<tr><td colspan=4>No orders yet. When buyer taps Order, it appears here.</td></tr>'}</table><p style="font-size:12px">Each Order click = buyer opened WhatsApp to seller. Your commission = 5% of that order.</p>`;
+ document.getElementById('stSellers').innerText=DB.sellers.length;
+ document.getElementById('stLive').innerText=DB.products.filter(p=>p.status=='live').length;
+ document.getElementById('stPending').innerText=DB.products.filter(p=>p.status=='pending').length;
+ document.getElementById('stOrders').innerText=DB.orders.length;
+ let total=DB.products.filter(p=>p.status=='live').reduce((s,p)=>s+Number(p.price),0);
+ let sales=DB.orders.reduce((s,o)=>s+Number(o.price),0);
+ document.getElementById('stSales').innerText='KSh '+sales.toLocaleString();
+ document.getElementById('stComm').innerText='KSh '+Math.round(sales*0.05+total*0.05).toLocaleString();
+ document.getElementById('officeSellers').innerHTML=`<h3>👥 Sellers</h3><table><tr><th>Seller</th><th>Phone</th><th>Town</th><th>Products</th><th>Sales</th></tr>${DB.sellers.map(s=>`<tr><td>${s.name}</td><td>${s.phone}</td><td>${s.loc}</td><td>${DB.products.filter(p=>p.seller==s.name).length}</td><td>KSh ${s.sales.toLocaleString()}</td></tr>`).join('')}</table>`;
+ document.getElementById('officeProducts').innerHTML=`<h3>📦 Products</h3><table><tr><th>Product</th><th>Price</th><th>Seller</th><th>Status</th><th>Views</th><th>Action</th></tr>${DB.products.map((p,i)=>`<tr><td>${p.name} ${p.featured?'⭐':''}</td><td>KSh ${p.price.toLocaleString()}</td><td>${p.seller}</td><td>${p.status}</td><td>${p.views}</td><td>${p.status=='pending'?`<button onclick="approve(${i})">Approve ✅</button> `:''}<button onclick="feature(${i})">Make Ad ⭐</button> <button onclick="reject(${i})">Delete</button></td></tr>`).join('')}</table>`;
+ document.getElementById('officeOrders').innerHTML=`<h3>🧾 Orders</h3><table><tr><th>Product</th><th>Price</th><th>Seller</th><th>Date</th></tr>${DB.orders.map(o=>`<tr><td>${o.product}</td><td>KSh ${o.price.toLocaleString()}</td><td>${o.seller}</td><td>${o.date}</td></tr>`).join('')||'<tr><td colspan=4>No orders yet.</td></tr>'}</table>`;
 }
 render();
 </script>
-</body>
-</html>
+</
