@@ -26,7 +26,8 @@ footer{background:#101c32;color:#fff;padding:25px;text-align:center}
 <p>Buyers buy. Sellers sell. System runs automatically. Owner manages from the top.</p>
 <input id="search" placeholder="Search product..." style="max-width:400px">
 <button class="btn" onclick="render()">Search</button>
-<p style="font-size:13px">Eldoret • Kenya • M-Pesa • Verified Sellers Only</p>
+<p style="font-size:13px">Eldoret • Kenya • M-Pesa • Owner WhatsApp: 0702420686</p>
+<a class="btn btn-green" href="https://wa.me/254702420686?text=Hi%20Omar%20Wide%20Market">Chat Owner on WhatsApp</a>
 </div>
 
 <section id="market">
@@ -37,7 +38,7 @@ footer{background:#101c32;color:#fff;padding:25px;text-align:center}
 
 <section id="seller"><div class="card">
 <h2>SELLER PANEL - Sellers Run Their Own Business</h2>
-<p><b>Step 1:</b> Register once. <b>Step 2:</b> Add your products. <b>Step 3:</b> Get orders directly on YOUR WhatsApp. <b>Step 4:</b> Pay 5% commission to Owner weekly.</p>
+<p><b>Step 1:</b> Register once. <b>Step 2:</b> Add your products. <b>Step 3:</b> Get orders directly on YOUR WhatsApp. <b>Step 4:</b> Pay 5% commission to Owner (0702420686) weekly.</p>
 <form name="seller-auto" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="seller-auto">
 <input name="name" placeholder="Your Name / Shop Name" required>
 <input name="whatsapp" placeholder="Your WhatsApp Number e.g. 0712345678" required>
@@ -45,45 +46,48 @@ footer{background:#101c32;color:#fff;padding:25px;text-align:center}
 <button class="btn" type="submit">Register As Seller (Automatic)</button></form>
 <hr>
 <h3>Add Your Product</h3>
-<input id="pName" placeholder="Product Name"><input id="pPrice" placeholder="Price KSh"><input id="pPhone" placeholder="Your WhatsApp Number for orders"><select id="pCat"><option>Electronics</option><option>Fashion</option><option>Food</option><option>Other</option></select>
+<input id="pName" placeholder="Product Name"><input id="pPrice" placeholder="Price KSh"><input id="pPhone" placeholder="Your WhatsApp Number e.g. 0702420686" value="0702420686"><select id="pCat"><option>Electronics</option><option>Fashion</option><option>Food</option><option>Other</option></select>
 <button class="btn-dark btn" onclick="addProduct()">Submit Product For Approval</button>
-<p style="font-size:13px">Your product goes to Owner for 1-click approval, then it goes LIVE automatically.</p>
+<p style="font-size:13px">Your product goes to Owner (0702420686) for 1-click approval, then it goes LIVE automatically.</p>
 </div></section>
 
 <section id="owner"><div class="admin-box">
 <h2>OWNER DASHBOARD - Your Overall Control (Only You)</h2>
-<p>Owner: <b>Omar - Founder & Chief Administrator</b></p>
+<p>Owner: <b>Omar - Founder & Chief Administrator - 0702420686</b></p>
 <p>Total Live Products: <b id="statLive">0</b> | Pending Approval: <b id="statPending">0</b> | Your Commission (5%) on Live Products Value: <b id="statComm">KSh 0</b></p>
 <p>Your job: Approve products below. System does the rest.</p>
 <h3>Pending Products - Tap Approve</h3>
 <div id="pending"></div>
 <h3>Your Weekly Rule</h3>
-<p>Every Sunday, sellers send 5% commission to your M-Pesa. System calculates it here automatically.</p>
+<p>Every Sunday, sellers send 5% commission to your M-Pesa: <b>0702420686</b>. System calculates it here automatically.</p>
+<a class="btn btn-green" href="https://wa.me/254702420686?text=Hi%20Omar,%20I%20want%20to%20send%20commission">Send Commission To Owner</a>
 </div></section>
 
-<footer><b>OMAR WIDE MARKET</b><br>Owner manages overall. Sellers manage their business. System operates automatically.<br>© 2026 OMAR WIDE MARKET - Eldoret, Kenya</footer>
+<footer><b>OMAR WIDE MARKET</b><br>Owner manages overall. Sellers manage their business. System operates automatically.<br>Owner WhatsApp / M-Pesa: 0702420686 | © 2026 OMAR WIDE MARKET - Eldoret, Kenya</footer>
 
 <script>
-let products = JSON.parse(localStorage.getItem('owm_v3')||'[]');
+const OWNER_PHONE = '254702420686';
+let products = JSON.parse(localStorage.getItem('owm_v5')||'[]');
 if(products.length==0){ products=[
-{name:'Samsung A14',price:15500,phone:'254700000000',cat:'Electronics',status:'live',seller:'Demo Seller'},
-{name:'Sneakers',price:3500,phone:'254700000000',cat:'Fashion',status:'live',seller:'Demo Seller'}
+{name:'Samsung A14',price:15500,phone:OWNER_PHONE,cat:'Electronics',status:'live',seller:'Omar - Owner'},
+{name:'Sneakers',price:3500,phone:OWNER_PHONE,cat:'Fashion',status:'live',seller:'Omar - Owner'}
 ]; save(); }
 let curCat='All';
-function save(){ localStorage.setItem('owm_v3',JSON.stringify(products)); }
+function save(){ localStorage.setItem('owm_v5',JSON.stringify(products)); }
+function fixPhone(p){ p=p.trim().replace(/\s/g,''); if(p.startsWith('0')) return '254'+p.slice(1); if(p.startsWith('+254')) return p.slice(1); return p; }
 function setCat(c,el){ curCat=c; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render(); }
 function render(){
  let q=(document.getElementById('search').value||'').toLowerCase();
  let live=products.filter(p=>p.status=='live' && (curCat=='All'||p.cat==curCat) && p.name.toLowerCase().includes(q));
- document.getElementById('list').innerHTML = live.map((p,i)=>`<div class="card"><h3>${p.name}</h3><p><b>KSh ${p.price}</b> • ${p.cat}</p><p>Seller: ${p.seller} ✅ Verified</p><p style="font-size:12px">Your commission on this: KSh ${Math.round(p.price*0.05)}</p><a class="btn btn-green" href="https://wa.me/${p.phone}?text=I%20want%20to%20buy%20${encodeURIComponent(p.name)}">Order Direct From Seller</a></div>`).join('') || '<p>No products yet. Sellers add them below.</p>';
+ document.getElementById('list').innerHTML = live.map((p,i)=>`<div class="card"><h3>${p.name}</h3><p><b>KSh ${p.price}</b> • ${p.cat}</p><p>Seller: ${p.seller} ✅ Verified</p><p style="font-size:12px">Seller WhatsApp: 0${p.phone.slice(3)} • Your commission: KSh ${Math.round(p.price*0.05)}</p><a class="btn btn-green" href="https://wa.me/${p.phone}?text=I%20want%20to%20buy%20${encodeURIComponent(p.name)}">Order Direct From Seller</a></div>`).join('') || '<p>No products yet. Sellers add them below.</p>';
  let pend=products.filter(p=>p.status=='pending');
- document.getElementById('pending').innerHTML = pend.map((p,i)=>`<div style="background:#fff;padding:10px;margin:6px 0;border-radius:8px">${p.name} - KSh ${p.price} - ${p.seller} <button onclick="approve(${products.indexOf(p)})">Approve ✅</button> <button onclick="reject(${products.indexOf(p)})">Reject ❌</button></div>`).join('') || 'No pending. All approved.';
+ document.getElementById('pending').innerHTML = pend.map((p,i)=>`<div style="background:#fff;padding:10px;margin:6px 0;border-radius:8px">${p.name} - KSh ${p.price} - ${p.seller} - 0${p.phone.slice(3)} <button onclick="approve(${products.indexOf(p)})">Approve ✅</button> <button onclick="reject(${products.indexOf(p)})">Reject ❌</button></div>`).join('') || 'No pending. All approved.';
  document.getElementById('statLive').innerText = products.filter(p=>p.status=='live').length;
  document.getElementById('statPending').innerText = pend.length;
  let total = products.filter(p=>p.status=='live').reduce((s,p)=>s+Number(p.price),0);
  document.getElementById('statComm').innerText = 'KSh ' + Math.round(total*0.05);
 }
-function addProduct(){ let n=document.getElementById('pName').value, pr=document.getElementById('pPrice').value, ph=document.getElementById('pPhone').value, c=document.getElementById('pCat').value; if(!n||!pr||!ph) return alert('Fill name, price, WhatsApp'); products.unshift({name:n,price:Number(pr),phone:ph.replace(/^0/,'254'),cat:c,status:'pending',seller:'New Seller'}); save(); render(); alert('Sent to Owner for approval. It will go live automatically after approval.'); }
+function addProduct(){ let n=document.getElementById('pName').value, pr=document.getElementById('pPrice').value, ph=document.getElementById('pPhone').value, c=document.getElementById('pCat').value; if(!n||!pr||!ph) return alert('Fill name, price, WhatsApp'); products.unshift({name:n,price:Number(pr),phone:fixPhone(ph),cat:c,status:'pending',seller:'Seller 0'+fixPhone(ph).slice(3)}); save(); render(); alert('Sent to Owner 0702420686 for approval. Number saved: '+ph); }
 function approve(i){ products[i].status='live'; save(); render(); alert('Approved - Now LIVE automatically!'); }
 function reject(i){ products.splice(i,1); save(); render(); }
 render();
