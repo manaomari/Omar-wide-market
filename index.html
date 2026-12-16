@@ -38,12 +38,11 @@ footer{background:#101c32;color:#fff;padding:25px;text-align:center}
 
 <section id="seller"><div class="card">
 <h2>SELLER PANEL - Sellers Run Their Own Business</h2>
-<p><b>Step 1:</b> Register once. <b>Step 2:</b> Add your products. <b>Step 3:</b> Get orders directly on YOUR WhatsApp. <b>Step 4:</b> Pay 5% commission to Owner (0702420686) weekly.</p>
-<form name="seller-auto" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="seller-auto">
-<input name="name" placeholder="Your Name / Shop Name" required>
-<input name="whatsapp" placeholder="Your WhatsApp Number e.g. 0712345678" required>
-<input name="location" placeholder="Your Town e.g. Eldoret" required>
-<button class="btn" type="submit">Register As Seller (Automatic)</button></form>
+<p><b>Step 1:</b> Register via WhatsApp to Owner. <b>Step 2:</b> Add your products. <b>Step 3:</b> Get orders directly on YOUR WhatsApp. <b>Step 4:</b> Pay 5% commission to Owner (0702420686) weekly.</p>
+<input id="sName" placeholder="Your Name / Shop Name">
+<input id="sPhone" placeholder="Your WhatsApp Number e.g. 0702420686">
+<input id="sLoc" placeholder="Your Town e.g. Eldoret">
+<button class="btn btn-green" onclick="registerSeller()">Register As Seller - Send to Owner WhatsApp</button>
 <hr>
 <h3>Add Your Product</h3>
 <input id="pName" placeholder="Product Name"><input id="pPrice" placeholder="Price KSh"><input id="pPhone" placeholder="Your WhatsApp Number e.g. 0702420686" value="0702420686"><select id="pCat"><option>Electronics</option><option>Fashion</option><option>Food</option><option>Other</option></select>
@@ -67,15 +66,22 @@ footer{background:#101c32;color:#fff;padding:25px;text-align:center}
 
 <script>
 const OWNER_PHONE = '254702420686';
-let products = JSON.parse(localStorage.getItem('owm_v5')||'[]');
+let products = JSON.parse(localStorage.getItem('owm_v6')||'[]');
 if(products.length==0){ products=[
 {name:'Samsung A14',price:15500,phone:OWNER_PHONE,cat:'Electronics',status:'live',seller:'Omar - Owner'},
 {name:'Sneakers',price:3500,phone:OWNER_PHONE,cat:'Fashion',status:'live',seller:'Omar - Owner'}
 ]; save(); }
 let curCat='All';
-function save(){ localStorage.setItem('owm_v5',JSON.stringify(products)); }
+function save(){ localStorage.setItem('owm_v6',JSON.stringify(products)); }
 function fixPhone(p){ p=p.trim().replace(/\s/g,''); if(p.startsWith('0')) return '254'+p.slice(1); if(p.startsWith('+254')) return p.slice(1); return p; }
 function setCat(c,el){ curCat=c; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render(); }
+function registerSeller(){
+ let n=document.getElementById('sName').value, ph=document.getElementById('sPhone').value, loc=document.getElementById('sLoc').value;
+ if(!n||!ph) return alert('Fill your Name and WhatsApp number');
+ let msg = `Hi Omar, I want to register as Seller on OMAR WIDE MARKET%0AName: ${encodeURIComponent(n)}%0AWhatsApp: ${encodeURIComponent(ph)}%0ATown: ${encodeURIComponent(loc)}`;
+ window.open(`https://wa.me/${OWNER_PHONE}?text=${msg}`, '_blank');
+ alert('Registration sent to Owner WhatsApp 0702420686! Owner will approve you.');
+}
 function render(){
  let q=(document.getElementById('search').value||'').toLowerCase();
  let live=products.filter(p=>p.status=='live' && (curCat=='All'||p.cat==curCat) && p.name.toLowerCase().includes(q));
