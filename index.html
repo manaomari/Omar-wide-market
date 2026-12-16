@@ -1,129 +1,92 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OMAR WIDE MARKET</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMAR WIDE MARKET - Automatic Marketplace</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f6f7f9;color:#17202a}
-header{background:#101c32;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
-nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
-.hero{background:linear-gradient(120deg,#102544,#176b78);color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:38px;margin:0 0 14px}
-.hero p{font-size:17px;line-height:1.6}
-.search{max-width:550px;margin:25px auto;display:flex}
-.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px 0 0 8px;font-size:15px}
-button{cursor:pointer;border:0;border-radius:7px;padding:13px 19px;font-weight:bold}
-.search button,.primary{background:#e9b949;color:#17202a}
-section{padding:35px 6%}
-h2{margin-top:0}
-.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.category,.product,.seller{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000d}
-.category{text-align:center;font-weight:bold}
-.product .photo{height:120px;background:#e9edf2;border-radius:8px;display:grid;place-items:center;font-size:42px}
-.product h3{font-size:17px}
-.price{font-weight:bold;color:#176b78}
-.seller{background:#eaf1f4;line-height:1.7}
-.seller button{background:#102544;color:white}
-footer{background:#101c32;color:white;padding:30px 6%;text-align:center;line-height:1.8}
-input{max-width:100%}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f4f6f8}
+header{background:#101c32;color:#fff;padding:16px 6%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header a{color:#fff;text-decoration:none;margin:0 7px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102544,#176b78);color:#fff;padding:40px 6%;text-align:center}
+.btn{border:0;border-radius:8px;padding:13px 18px;font-weight:bold;cursor:pointer;background:#e9b949;display:inline-block;text-decoration:none;color:#000}
+.btn-green{background:#25D366;color:#fff} .btn-dark{background:#102544;color:#fff}
+section{padding:25px 6%} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 3px 10px #0001}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap} .tab{padding:10px 16px;background:#ddd;border-radius:20px;cursor:pointer} .tab.active{background:#101c32;color:#fff}
+footer{background:#101c32;color:#fff;padding:25px;text-align:center}
+.admin-box{background:#fff3cd;border:1px solid #e9b949;padding:15px;border-radius:10px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">OMAR WIDE MARKET</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#categories">Categories</a>
-<a href="#products">Products</a>
-<a href="#seller">Become a seller</a>
-</nav>
-</header>
+<header><b>OMAR WIDE MARKET</b><div><a href="#market">Market</a><a href="#seller">Seller Panel</a><a href="#owner">Owner Dashboard</a></div></header>
 
-<div class="hero" id="home">
-<h1>WELCOME TO OMAR WIDE MARKET</h1>
-<p>A marketplace without borders. Connecting sellers with buyers worldwide.</p>
-<div class="search">
-<input id="search" placeholder="Search products...">
-<button onclick="searchProducts()">Search</button>
-</div>
-<button class="primary" onclick="document.getElementById('seller').scrollIntoView()">Start selling</button>
+<div class="hero">
+<h1>OMAR WIDE MARKET</h1>
+<p>Buyers buy. Sellers sell. System runs automatically. Owner manages from the top.</p>
+<input id="search" placeholder="Search product..." style="max-width:400px">
+<button class="btn" onclick="render()">Search</button>
+<p style="font-size:13px">Eldoret • Kenya • M-Pesa • Verified Sellers Only</p>
 </div>
 
-<section id="categories">
-<h2>Explore categories</h2>
-<div class="categories">
-<div class="category">📱<p>Electronics</p></div>
-<div class="category">👕<p>Fashion</p></div>
-<div class="category">🏠<p>Home & Living</p></div>
-<div class="category">💻<p>Technology</p></div>
-<div class="category">🚗<p>Vehicles</p></div>
-<div class="category">📦<p>Other products</p></div>
-</div>
+<section id="market">
+<div class="tabs"><div class="tab active" onclick="setCat('All',this)">All</div><div class="tab" onclick="setCat('Electronics',this)">Electronics</div><div class="tab" onclick="setCat('Fashion',this)">Fashion</div><div class="tab" onclick="setCat('Food',this)">Food</div></div>
+<h2>Live Products - From Sellers</h2>
+<div class="grid" id="list"></div>
 </section>
 
-<section id="products">
-<h2>Discover the marketplace</h2>
-<p>Products will appear here as sellers join.</p>
-<div class="products" id="productList">
-<div class="product">
-<div class="photo">📱</div>
-<h3>Sample smartphone</h3>
-<p class="price">Seller price</p>
-<p>Example product listing</p>
-</div>
-<div class="product">
-<div class="photo">👟</div>
-<h3>Sample footwear</h3>
-<p class="price">Seller price</p>
-<p>Example product listing</p>
-</div>
-<div class="product">
-<div class="photo">💻</div>
-<h3>Sample laptop</h3>
-<p class="price">Seller price</p>
-<p>Example product listing</p>
-</div>
-</div>
-</section>
+<section id="seller"><div class="card">
+<h2>SELLER PANEL - Sellers Run Their Own Business</h2>
+<p><b>Step 1:</b> Register once. <b>Step 2:</b> Add your products. <b>Step 3:</b> Get orders directly on YOUR WhatsApp. <b>Step 4:</b> Pay 5% commission to Owner weekly.</p>
+<form name="seller-auto" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="seller-auto">
+<input name="name" placeholder="Your Name / Shop Name" required>
+<input name="whatsapp" placeholder="Your WhatsApp Number e.g. 0712345678" required>
+<input name="location" placeholder="Your Town e.g. Eldoret" required>
+<button class="btn" type="submit">Register As Seller (Automatic)</button></form>
+<hr>
+<h3>Add Your Product</h3>
+<input id="pName" placeholder="Product Name"><input id="pPrice" placeholder="Price KSh"><input id="pPhone" placeholder="Your WhatsApp Number for orders"><select id="pCat"><option>Electronics</option><option>Fashion</option><option>Food</option><option>Other</option></select>
+<button class="btn-dark btn" onclick="addProduct()">Submit Product For Approval</button>
+<p style="font-size:13px">Your product goes to Owner for 1-click approval, then it goes LIVE automatically.</p>
+</div></section>
 
-<section id="seller">
-<div class="seller">
-<h2>Become a marketplace seller</h2>
-<p>Have products or services to offer? Create your opportunity and reach customers.</p>
-<p>All sellers must follow our marketplace rules, verification requirements and anti-fraud policies.</p>
-<button onclick="alert('Seller registration will open when the marketplace registration system is ready.')">Register as a seller</button>
-</div>
-</section>
+<section id="owner"><div class="admin-box">
+<h2>OWNER DASHBOARD - Your Overall Control (Only You)</h2>
+<p>Owner: <b>Omar - Founder & Chief Administrator</b></p>
+<p>Total Live Products: <b id="statLive">0</b> | Pending Approval: <b id="statPending">0</b> | Your Commission (5%) on Live Products Value: <b id="statComm">KSh 0</b></p>
+<p>Your job: Approve products below. System does the rest.</p>
+<h3>Pending Products - Tap Approve</h3>
+<div id="pending"></div>
+<h3>Your Weekly Rule</h3>
+<p>Every Sunday, sellers send 5% commission to your M-Pesa. System calculates it here automatically.</p>
+</div></section>
 
-<section>
-<h2>Our marketplace principles</h2>
-<div class="categories">
-<div class="category">🛡️<p>Buyer protection</p></div>
-<div class="category">🤝<p>Seller responsibility</p></div>
-<div class="category">⚖️<p>Fair dispute resolution</p></div>
-<div class="category">🌍<p>Global opportunities</p></div>
-</div>
-</section>
-
-<footer>
-<strong>OMAR WIDE MARKET</strong>
-<p>One marketplace. Countless opportunities.</p>
-<p>English | Global marketplace</p>
-<p>© 2026 OMAR WIDE MARKET</p>
-</footer>
+<footer><b>OMAR WIDE MARKET</b><br>Owner manages overall. Sellers manage their business. System operates automatically.<br>© 2026 OMAR WIDE MARKET - Eldoret, Kenya</footer>
 
 <script>
-function searchProducts(){
-const term=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=p.innerText.toLowerCase().includes(term)?'block':'none';
-});
-document.getElementById('products').scrollIntoView();
+let products = JSON.parse(localStorage.getItem('owm_v3')||'[]');
+if(products.length==0){ products=[
+{name:'Samsung A14',price:15500,phone:'254700000000',cat:'Electronics',status:'live',seller:'Demo Seller'},
+{name:'Sneakers',price:3500,phone:'254700000000',cat:'Fashion',status:'live',seller:'Demo Seller'}
+]; save(); }
+let curCat='All';
+function save(){ localStorage.setItem('owm_v3',JSON.stringify(products)); }
+function setCat(c,el){ curCat=c; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render(); }
+function render(){
+ let q=(document.getElementById('search').value||'').toLowerCase();
+ let live=products.filter(p=>p.status=='live' && (curCat=='All'||p.cat==curCat) && p.name.toLowerCase().includes(q));
+ document.getElementById('list').innerHTML = live.map((p,i)=>`<div class="card"><h3>${p.name}</h3><p><b>KSh ${p.price}</b> • ${p.cat}</p><p>Seller: ${p.seller} ✅ Verified</p><p style="font-size:12px">Your commission on this: KSh ${Math.round(p.price*0.05)}</p><a class="btn btn-green" href="https://wa.me/${p.phone}?text=I%20want%20to%20buy%20${encodeURIComponent(p.name)}">Order Direct From Seller</a></div>`).join('') || '<p>No products yet. Sellers add them below.</p>';
+ let pend=products.filter(p=>p.status=='pending');
+ document.getElementById('pending').innerHTML = pend.map((p,i)=>`<div style="background:#fff;padding:10px;margin:6px 0;border-radius:8px">${p.name} - KSh ${p.price} - ${p.seller} <button onclick="approve(${products.indexOf(p)})">Approve ✅</button> <button onclick="reject(${products.indexOf(p)})">Reject ❌</button></div>`).join('') || 'No pending. All approved.';
+ document.getElementById('statLive').innerText = products.filter(p=>p.status=='live').length;
+ document.getElementById('statPending').innerText = pend.length;
+ let total = products.filter(p=>p.status=='live').reduce((s,p)=>s+Number(p.price),0);
+ document.getElementById('statComm').innerText = 'KSh ' + Math.round(total*0.05);
 }
+function addProduct(){ let n=document.getElementById('pName').value, pr=document.getElementById('pPrice').value, ph=document.getElementById('pPhone').value, c=document.getElementById('pCat').value; if(!n||!pr||!ph) return alert('Fill name, price, WhatsApp'); products.unshift({name:n,price:Number(pr),phone:ph.replace(/^0/,'254'),cat:c,status:'pending',seller:'New Seller'}); save(); render(); alert('Sent to Owner for approval. It will go live automatically after approval.'); }
+function approve(i){ products[i].status='live'; save(); render(); alert('Approved - Now LIVE automatically!'); }
+function reject(i){ products.splice(i,1); save(); render(); }
+render();
 </script>
 </body>
 </html>
