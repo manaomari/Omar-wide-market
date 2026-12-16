@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMAR WIDE MARKET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f7f9;color:#17202a}
+header{background:#101c32;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102544,#176b78);color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:38px;margin:0 0 14px}
+.hero p{font-size:17px;line-height:1.6}
+.search{max-width:550px;margin:25px auto;display:flex}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px 0 0 8px;font-size:15px}
+button{cursor:pointer;border:0;border-radius:7px;padding:13px 19px;font-weight:bold}
+.search button,.primary{background:#e9b949;color:#17202a}
+section{padding:35px 6%}
+h2{margin-top:0}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.category,.product,.seller{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000d}
+.category{text-align:center;font-weight:bold}
+.product .photo{height:120px;background:#e9edf2;border-radius:8px;display:grid;place-items:center;font-size:42px}
+.product h3{font-size:17px}
+.price{font-weight:bold;color:#176b78}
+.seller{background:#eaf1f4;line-height:1.7}
+.seller button{background:#102544;color:white}
+footer{background:#101c32;color:white;padding:30px 6%;text-align:center;line-height:1.8}
+input{max-width:100%}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">OMAR WIDE MARKET</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#seller">Become a seller</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>WELCOME TO OMAR WIDE MARKET</h1>
+<p>A marketplace without borders. Connecting sellers with buyers worldwide.</p>
+<div class="search">
+<input id="search" placeholder="Search products...">
+<button onclick="searchProducts()">Search</button>
+</div>
+<button class="primary" onclick="document.getElementById('seller').scrollIntoView()">Start selling</button>
+</div>
+
+<section id="categories">
+<h2>Explore categories</h2>
+<div class="categories">
+<div class="category">📱<p>Electronics</p></div>
+<div class="category">👕<p>Fashion</p></div>
+<div class="category">🏠<p>Home & Living</p></div>
+<div class="category">💻<p>Technology</p></div>
+<div class="category">🚗<p>Vehicles</p></div>
+<div class="category">📦<p>Other products</p></div>
+</div>
+</section>
+
+<section id="products">
+<h2>Discover the marketplace</h2>
+<p>Products will appear here as sellers join.</p>
+<div class="products" id="productList">
+<div class="product">
+<div class="photo">📱</div>
+<h3>Sample smartphone</h3>
+<p class="price">Seller price</p>
+<p>Example product listing</p>
+</div>
+<div class="product">
+<div class="photo">👟</div>
+<h3>Sample footwear</h3>
+<p class="price">Seller price</p>
+<p>Example product listing</p>
+</div>
+<div class="product">
+<div class="photo">💻</div>
+<h3>Sample laptop</h3>
+<p class="price">Seller price</p>
+<p>Example product listing</p>
+</div>
+</div>
+</section>
+
+<section id="seller">
+<div class="seller">
+<h2>Become a marketplace seller</h2>
+<p>Have products or services to offer? Create your opportunity and reach customers.</p>
+<p>All sellers must follow our marketplace rules, verification requirements and anti-fraud policies.</p>
+<button onclick="alert('Seller registration will open when the marketplace registration system is ready.')">Register as a seller</button>
+</div>
+</section>
+
+<section>
+<h2>Our marketplace principles</h2>
+<div class="categories">
+<div class="category">🛡️<p>Buyer protection</p></div>
+<div class="category">🤝<p>Seller responsibility</p></div>
+<div class="category">⚖️<p>Fair dispute resolution</p></div>
+<div class="category">🌍<p>Global opportunities</p></div>
+</div>
+</section>
+
+<footer>
+<strong>OMAR WIDE MARKET</strong>
+<p>One marketplace. Countless opportunities.</p>
+<p>English | Global marketplace</p>
+<p>© 2026 OMAR WIDE MARKET</p>
+</footer>
+
+<script>
+function searchProducts(){
+const term=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(term)?'block':'none';
+});
+document.getElementById('products').scrollIntoView();
+}
+</script>
+</body>
+</html>
